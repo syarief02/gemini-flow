@@ -380,7 +380,17 @@ async def reply_with_clean_format(
         if await send_btn.is_visible(timeout=3000):
             print("Clicking Send button...")
             await send_btn.click()
-            await gmail_page.wait_for_timeout(4000)
+            # Wait for Gmail's "Sending..." toast to finish (large MP4 attachments can take >4s).
+            for _ in range(50):
+                await gmail_page.wait_for_timeout(500)
+                alert_text = await gmail_page.evaluate("""() => {
+                    return Array.from(document.querySelectorAll('[role=alert]'))
+                        .map(e => (e.innerText || '').trim()).join(' ').trim();
+                }""")
+                composer_open = await gmail_page.locator("div[role='textbox'][aria-label*='Message Body']").count()
+                if "message sent" in alert_text.lower() or (composer_open == 0 and "sending" not in alert_text.lower()):
+                    break
+            await gmail_page.wait_for_timeout(500)
             screenshot_sent = Path("gmail_reply_sent_clean.png")
             await gmail_page.screenshot(path=str(screenshot_sent))
             print(f"Saved sent confirmation screenshot: {screenshot_sent}")
