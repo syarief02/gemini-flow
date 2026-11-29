@@ -1186,6 +1186,16 @@
       "hook_format": "identity_callout",
       "delivery_style": "excited_bestie",
       "hook_score": 100
+    },
+    {
+      "product": "Pakaian Luar Wanita, Trendi, dengan Bulu Musim Sejuk dan Bulu Dua Muka Tebal, Kolar Berdiri, Hoodie Hangat, Kardigan Wanita, Jaket Bulu Berzip, Sesuai untuk Musim Sejuk",
+      "timestamp": "2026-11-29T11:31:15.149798+08:00",
+      "opening_line": "Ada tiga sebab jaket bulu koko ni susah saya nak tanggal. Pertama, luar dalam dia guna bulu tebal dua muka yang lembut gila, bila sarung terus rasa hangat macam selimut.",
+      "closing_line": "Ketiga, jujur ni tak sesuai kalau korang duduk luar tengah panas terik sebab memang tebal. Percaya la, untuk travel atau aircond sejuk warna koko ni padu, tengok dekat beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "numbered",
+      "delivery_style": "honest_sister",
+      "hook_score": 100
     }
   ]
 }
