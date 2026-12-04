@@ -38,7 +38,12 @@ if sys.platform == "win32":
     sys.stderr.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)  # type: ignore[attr-defined]
 
 WORKSPACE = Path(__file__).resolve().parent
-FLOW_URL = "https://flow.google.com/?pli=1&authuser=5"
+# The Google account a NEW project is created in (--account): an email or a /u/<n> index. Google resolves an
+# email in authuser= to that account's slot, so the recorded project URL carries the right /u/<n>/.
+# Default /u/0 = the user's main Gmail (user decision 2026-12-05). Projects created before then live in /u/5
+# and keep working: renders open the URL recorded in flow_projects.json.
+DEFAULT_FLOW_ACCOUNT = "0"
+FLOW_URL = f"https://flow.google.com/?pli=1&authuser={DEFAULT_FLOW_ACCOUNT}"
 KEYFRAMES_DIR = WORKSPACE / "keyframes"
 PROJECTS_FILE = WORKSPACE / "flow_projects.json"  # keyframe prefix -> its own Flow project
 
@@ -277,13 +282,13 @@ def project_url_for(prefix: str, override: str | None) -> str:
     return entry["url"]
 
 
-async def create_flow_project(browser, name: str) -> str:
-    """Create a new Flow project in its own tab, rename it to `name`, and return its URL."""
+async def create_flow_project(browser, name: str, account: str = DEFAULT_FLOW_ACCOUNT) -> str:
+    """Create a new Flow project (in Google account `account`) in its own tab, rename it, and return its URL."""
     context = browser.contexts[0] if browser.contexts else await browser.new_context()
     page = await context.new_page()  # never take over the user's own Flow tab
     await page.set_viewport_size({"width": 1440, "height": 900})
     await page.bring_to_front()
-    await page.goto(FLOW_URL, wait_until="domcontentloaded")
+    await page.goto(f"https://flow.google.com/?pli=1&authuser={account}", wait_until="domcontentloaded")
     new_btn = page.locator("button").filter(has_text=re.compile(r"New project", re.I)).first
     try:
         await new_btn.wait_for(timeout=20000)
@@ -296,6 +301,7 @@ async def create_flow_project(browser, name: str) -> str:
     except Exception:
         raise FlowError("Clicking 'New project' did not open a project.")
     url = _project_root(page.url)
+    await dismiss_changelog_splash(page)
 
     title = page.locator("input.editable-text-input").first
     await title.wait_for(timeout=15000)
@@ -313,6 +319,25 @@ async def create_flow_project(browser, name: str) -> str:
         raise FlowError(f"Project created at {url}, but its title is '{saved}', not '{name}'. Rename it by hand.")
     print(f"Created Flow project '{name}': {url}")
     return url
+
+
+async def dismiss_changelog_splash(page):
+    """A Google account's first project shows a paged changelog; 'Get started' stays disabled until the last page."""
+    await page.wait_for_timeout(2500)
+    start = page.get_by_role("button", name=re.compile(r"Get started", re.I))
+    if not await start.count():
+        return
+    for _ in range(10):
+        if await start.first.is_enabled():
+            break
+        # The forward arrow is the only other button in the splash.
+        nxt = page.locator(".cdk-overlay-container button").filter(has_not_text=re.compile(r"changelog|Get started", re.I))
+        if not await nxt.count():
+            break
+        await nxt.last.click()
+        await page.wait_for_timeout(1200)
+    await start.first.click()
+    await page.wait_for_timeout(1500)
 
 
 async def dismiss_flow_modals(page):
@@ -721,6 +746,8 @@ if __name__ == "__main__":
                         help="Create this product's own Flow project named NAME, record it for --prefix, and exit")
     parser.add_argument("--status", action="store_true", help="Check generation status of videos in Flow AI")
     parser.add_argument("--play", action="store_true", help="Trigger and verify video playback in Flow AI player view")
+    parser.add_argument("--account", type=str, default=DEFAULT_FLOW_ACCOUNT,
+                        help="Google account for --create-project: an email or /u/<n> index (default 0, the main Gmail)")
     parser.add_argument("--force", action="store_true", help="Force creating a fresh project even if prefix already exists")
     parser.add_argument("--dry-run", action="store_true", help="Run every check and screenshot, but do not submit")
     parser.add_argument("--latest", action="store_true", help="Kept for compatibility; the newest keyframe trio is the default")
@@ -751,7 +778,7 @@ if __name__ == "__main__":
         async def _create():
             p, browser = await connect_to_brave()
             try:
-                url = await create_flow_project(browser, args.create_project.strip())
+                url = await create_flow_project(browser, args.create_project.strip(), args.account)
                 record_project(args.prefix, args.create_project.strip(), url)
                 print(f"Recorded in {PROJECTS_FILE.name}: {args.prefix} -> {url}")
             finally:
