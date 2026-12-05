@@ -301,6 +301,8 @@ async def create_flow_project(browser, name: str, account: str = DEFAULT_FLOW_AC
     except Exception:
         raise FlowError("Clicking 'New project' did not open a project.")
     url = _project_root(page.url)
+    if "/u/" not in url and account.isdigit():  # Flow drops /u/0 for the default account; record the slot anyway
+        url = url.replace("flow.google.com/project/", f"flow.google.com/u/{account}/project/")
     await dismiss_changelog_splash(page)
 
     title = page.locator("input.editable-text-input").first
