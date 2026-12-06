@@ -1266,6 +1266,16 @@
       "hook_format": "detail_tease",
       "delivery_style": "excited_bestie",
       "hook_score": 100
+    },
+    {
+      "product": "Kot Kalis Angin, Fabrik Baldu Lembut dan Tebal, Saiz Kecil, Gaya Kasual, Longgar, Gaya Korea, Sesuai untuk Musim Luruh dan Musim Sejuk, Untuk Wanita. baju winter wanita",
+      "timestamp": "2026-12-07T00:41:41.927029+08:00",
+      "opening_line": "Saya mengaku, saya ni jenis cepat sangat rasa sejuk. Sebab tu saya suka jaket parka biru ni, luar nampak ringkas je, tapi dalam dia ada satu benda yang buat saya selesa.",
+      "closing_line": "Kan saya dah cakap, orang cepat sejuk macam saya memang perlukan jaket macam ni. Satu lagi, saiz dia ikut berat badan, jadi semak carta saiz dekat beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "confession",
+      "delivery_style": "playful_tease",
+      "hook_score": 100
     }
   ]
 }
