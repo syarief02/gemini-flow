@@ -1256,6 +1256,16 @@
       "hook_format": "scenario",
       "delivery_style": "insider_tip",
       "hook_score": 100
+    },
+    {
+      "product": "STOK KL -30Deg FELLO Unisex Men Women Winter Cold Down Thermal Jacket Fleece Coat Baju Sejuk Tebal Parka Korean Windproof 男女冬天外套羽绒服",
+      "timestamp": "2026-12-06T20:07:53.949306+08:00",
+      "opening_line": "Bahu jaket pink ni ada satu detail kecil yang ramai terlepas. Serius, dari jauh dia nampak macam puffer biasa je kan, tapi tunggu sampai korang nampak tekstur dia dekat-dekat.",
+      "closing_line": "Pink ni paling ceria dalam gambar salji, tapi warna hitam, hijau pudina dan koko pun ada. Korang nak pilih yang mana? Saiz S sampai dua XL, semak carta saiz dekat beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "detail_tease",
+      "delivery_style": "excited_bestie",
+      "hook_score": 100
     }
   ]
 }
