@@ -1286,6 +1286,16 @@
       "hook_format": "numbered",
       "delivery_style": "confident_stylist",
       "hook_score": 100
+    },
+    {
+      "product": "Kot panjang wanita dengan bahagian depan terbuka, lapel berlekuk, potongan longgar yang besar, pakaian luar kasual musim sejuk",
+      "timestamp": "2026-12-07T21:25:01.263442+08:00",
+      "opening_line": "Jangan beli kot merah ni kalau korang suka tenggelam dalam gambar cuti. Serius, berdiri depan pokok daun oren dekat Seoul, warna merah ceri ni terus buat korang paling menyerlah dalam frame.",
+      "closing_line": "Jujur, fabrik dia sederhana tebal, sesuai musim luruh, bukan untuk salji lebat. Tapi dalam gambar cuti, merah ni pilihan saya, warna hitam, kelabu, unta dan aprikot pun ada dalam beg kuning.",
+      "hook_archetype": "The Flattering Silhouette / Visual Insecurity Solution",
+      "hook_format": "dont_buy",
+      "delivery_style": "honest_sister",
+      "hook_score": 100
     }
   ]
 }
