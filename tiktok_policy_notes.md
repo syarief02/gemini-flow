@@ -4,7 +4,7 @@
 # AI agents MUST check this file AND search online for the latest updates
 # BEFORE generating any content. If new rules are found, update this file.
 #
-# Last Verified: 2026-12-02
+# Last Verified: 2026-12-09
 
 ---
 
@@ -56,6 +56,7 @@
 | **Private Individuals** | Synthetic media featuring real private individuals is entirely banned. | Immediate removal + ban |
 | **Ads: Mandatory Since July 2026** | All AI-generated content in paid advertisements must carry disclosure labels. | Ad rejection + penalties |
 | **AIGC Seller Playbook (Sep 2026)** | AI imagery must not alter key physical product attributes (size, color, material, cut, or safety features) in a manner that misrepresents the actual physical item. | Listing deactivation + points |
+| **Brand-Level AI Bans (Dec 2026)** | TikTok allows AIGC in affiliate content, but a brand's affiliate program can be stricter and forbid AI-generated videos for its products (reported: SharkNinja). If the seller's affiliate terms or the PDP say no AI content, don't make an AI promo for that product. | Commission withheld / removal from brand program |
 | **Our Workflow Note** | Our keyframe images and Flow AI videos are AI-generated. When posting, user MUST enable the "AI-generated content" toggle in TikTok's posting settings. | Self-imposed |
 
 ---
@@ -123,6 +124,7 @@ These are rules we enforce on ourselves to maintain a clean account health:
 
 | Date | Change | Source |
 |------|--------|--------|
+| 2026-12-09 | Live compliance review: no new Malaysia-specific TikTok Shop or AIGC rule found since 2026-12-02. Added: brands can set stricter affiliate terms than TikTok and forbid AI-generated videos for their products (reported SharkNinja case), so check the seller's affiliate terms when a brand states this. Zero-direct-price rule and AIGC toggle reminder unchanged. | Web search (Newswav/WSJ report on brands and TikTok Shop AI content, Affiverse, eMarketer, Dec 2026) |
 | 2026-12-02 | Live compliance review (>7-day refresh): Re-verified December 2026 TikTok Shop Malaysia content, affiliate, and AIGC policies. Confirmed Three Golden Rules (strict physical product match without altering color/cut/features, no fabricated efficacy/before-after/sympathy bait, no unauthorized likeness or fake experts), mandatory `"AI-generated content"` toggle + C2PA auto-detection, CHR credit-score thresholds (0-1,000 pts, 200-pt baseline, 150-pt eligibility/reach gate), and PPS (5-point scale). Existing zero-direct-price rule and AIGC toggle reminder remain fully compliant. | Web search (TikTok Shop Creator/AIGC Policies & Community Guidelines, Dec 2026) |
 | 2026-11-24 | Live compliance review: no Malaysia-specific policy change found since 2026-11-19. TikTok Shop Cross-Border Seller Academy AIGC guidance (updated 2026-11-13, per a third-party summary) restates our existing rules: AI may be used in promotional content when the product is depicted accurately and others' rights are respected, and fully AI-generated or heavily edited content must be disclosed. No rule changes; zero-direct-price rule and AIGC toggle reminder unchanged. | Web search (TikTok Shop Cross-Border Seller Academy summary, TT123 SEA AIGC guidelines, Nov 2026) |
 | 2026-11-19 | Live compliance review: Verified late-November 2026 TikTok Shop Malaysia & SEA AIGC policy enforcement: Re-affirmed Three Golden Rules for AIGC product promotions (zero fabricated product specs, no misleading before/after performance claims, strict ban on unauthorized synthetic likeness/expert impersonation), mandatory "AI-generated content" toggle on publishing, and strict content health rating (CHR) protection. Content generator strictly conforms with zero-direct-price policy and transparent AIGC disclosure. | TikTok Shop Creator Content Policies & Synthetic Media Guidelines (Nov 2026) |
