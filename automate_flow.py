@@ -2,7 +2,7 @@
 Flow AI Automation Script for Brave Browser via Playwright CDP
 =============================================================
 Connects to Brave running on port 9222 with remote debugging, then for each
-scene: clears the composer, enforces Video / Frames / 9:16 / Omni 1.1 Flash /
+scene: clears the composer, enforces Video / Frames / 9:16 / Omni 1.2 Flash /
 720p / 10s / x1, attaches the Start and End keyframes by exact filename,
 verifies pixel-for-pixel that each slot holds the expected keyframe, types the
 visual prompt + Spoken Malay lip-sync line, and only then clicks
@@ -49,7 +49,7 @@ PROJECTS_FILE = WORKSPACE / "flow_projects.json"  # keyframe prefix -> its own F
 
 # Composer settings that every render must use (labels as shown in Flow's settings menu).
 REQUIRED_TOGGLES = ("Video", "Frames", "9:16", "720p", "10s", "x1")
-REQUIRED_MODEL = "Omni 1.1 Flash"
+REQUIRED_MODEL = "Omni 1.2 Flash"  # Omni 1.1 Flash was removed from Flow by 2026-12-09 (user chose 1.2)
 
 # Mean grayscale difference (0-255) between a slot thumbnail and a local keyframe at 32x56.
 # The same file measures ~0.05; a different pose of the same product measures ~8-10.
