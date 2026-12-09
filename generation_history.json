@@ -1296,6 +1296,16 @@
       "hook_format": "dont_buy",
       "delivery_style": "honest_sister",
       "hook_score": 100
+    },
+    {
+      "product": "Jaket Bawah Wanita Musim Sejuk, Bersaiz Besar, Fesyen, Kasual, Hangat, Bertudung, dengan Poket Zip, Kot Tebal",
+      "timestamp": "2026-12-09T21:18:10.099649+08:00",
+      "opening_line": "Jujur, puffer pendek lagi senang bergaya daripada yang labuh masa bercuti. Korang boleh lapis sweater panjang macam saya, jadi pinggul tetap tertutup, dan dalam gambar salji pun nampak kemas, bukan kembang.",
+      "closing_line": "Pakai dengan jeans gelap dan kasut putih je, terus siap untuk trip musim sejuk. Saya pilih warna kopi, tapi order awal tau, barang dihantar dari luar negara, beg kuning ada dekat bawah.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "honest_take",
+      "delivery_style": "confident_stylist",
+      "hook_score": 100
     }
   ]
 }
