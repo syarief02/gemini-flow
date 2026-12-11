@@ -427,6 +427,7 @@ async def ensure_settings(page):
         if REQUIRED_MODEL not in (await model_btn.inner_text()):
             raise FlowError(f"Could not select model '{REQUIRED_MODEL}'.")
     print(f"  Model: {(await model_btn.inner_text()).split(chr(10))[0].strip()}")
+    await _set_length(page, overlay, 10)
 
     cost = overlay.get_by_text(re.compile(r"Generating will use"))
     if await cost.count():
@@ -442,6 +443,26 @@ async def ensure_settings(page):
     if not all(s in summary for s in ("Video", "720p", "10s", "9_16", "x1")):
         raise FlowError(f"Settings summary looks wrong after configuring: '{summary}'")
     print(f"  Settings verified: {REQUIRED_MODEL} | {' · '.join(REQUIRED_TOGGLES)}")
+
+
+async def _set_length(page, overlay, seconds: int):
+    """Flow (2026-12-12) sets clip length with a 'Length' slider (3-15 sec, 3 credits/sec) and remembers the
+    last value; switching to Veo 3.1 Lite leaves it at 8 sec. Step it with the arrow keys until it reads `seconds`."""
+    slider = overlay.locator("input[type='range'][aria-label='Length']")
+    if not await slider.count():
+        return  # older UI: 10s was a fixed default
+    value = overlay.locator(".duration-slider-value")
+    shown = ""
+    for _ in range(16):
+        shown = (await value.first.inner_text()).strip()
+        m = re.match(r"(\d+)", shown)
+        current = int(m.group(1)) if m else None
+        if current == seconds:
+            return
+        await slider.focus()
+        await page.keyboard.press("ArrowRight" if current is None or current < seconds else "ArrowLeft")
+        await page.wait_for_timeout(250)
+    raise FlowError(f"Could not set Length to {seconds} sec (it shows '{shown}').")
 
 
 async def attach_frame(page, slot_index: int, frame: Path):

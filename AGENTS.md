@@ -320,6 +320,8 @@ Deliver to the user in this exact order:
    - The composer's settings button (`button[aria-label='Settings trigger']`) reads e.g. `Video · 720p · 10s ▯ x1`. Click it; the menu has toggle buttons (`button[role='radio']`, selected = `aria-checked="true"`) and a model dropdown (`button[aria-label='Select model family']`).
    - Required: **Video** (not Image) · **Frames** (not Ingredients) · **9:16** · **Omni 1.2 Flash** · **720p** · **10s** · **x1**. The menu shows the cost ("Generating will use 30 credits" for Omni 1.2 Flash, 2026-12-09; it was 15 on Omni 1.1 Flash, which Flow no longer offers).
    - In **Frames** mode the composer shows two slots, `Start` and `End`, with a swap button between them.
+   - **Length is a slider** since 2026-12-12 (`input[aria-label='Length']`, 3-15 sec, 3 credits per second; Flow remembers the last value, and Veo 3.1 Lite leaves it at 8 sec). `automate_flow.py` steps it to 10 sec and refuses if the summary doesn't say `10s`.
+   - **Not enough credits** (each Google account shows its balance under the avatar, e.g. "85 Google Flow credits"): render the remaining scenes in another signed-in Google account that has enough (user decision 2026-12-12: any of the user's accounts, then tell the user which one was used). Create a project there (`create_flow_project(browser, "<name> S3", "<slot>")`), render with `--project-url <that url>`, record it as `scene3_url` (etc.) in `flow_projects.json` and `flow_render_split` in the record, then assemble with `assemble_video.py --prefix <prefix> --clips <s1.mp4> <s2.mp4> <s3.mp4>`. Never drop to Veo 3.1 Lite (8 sec only) without asking.
 
 4. **⛔ CRITICAL ZERO-MISTAKE RULES FOR FLOW AI (FRAMES & LIP-SYNC):**
 
