@@ -285,5 +285,12 @@
     "created": "2026-12-11 21:29",
     "scene3_url": "https://flow.google.com/u/1/project/90530dbe-cede-49fc-9eea-4795981c3573",
     "note": "Main account had 85 credits (2 clips); Scene 3 rendered in Google slot /u/1 (50 credits). User OK'd switching accounts 2026-12-12."
+  },
+  "pink_mid_length_woolen_coat": {
+    "name": "Pink Mid-Length Woolen Coat",
+    "url": "https://flow.google.com/u/0/project/c16c7cc3-9f5b-44c7-b13b-7cbcfd7a26a5",
+    "created": "2026-12-13 00:19",
+    "scene3_url": "https://flow.google.com/u/1/project/299950e9-f8f6-40c9-9e4a-b5b7a4fa9edf",
+    "note": "Main account had 75 credits (2 clips); Scene 3 rendered in Google slot /u/1 (50 credits), per the user's 2026-12-12 rule."
   }
 }

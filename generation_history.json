@@ -1326,6 +1326,16 @@
       "hook_format": "direct_question",
       "delivery_style": "honest_sister",
       "hook_score": 100
+    },
+    {
+      "product": "Kot Bulu, Panjang Setengah Wanita, Lengan Panjang Minimalis, Hangat, Sesuai untuk Musim Bunga, Musim Luruh dan Musim Sejuk, Tiada Pilling, Panjang Panjang, Kot Bulu Wanita Jackets Tops",
+      "timestamp": "2026-12-13T00:25:42.648795+08:00",
+      "opening_line": "Lapan darjah dekat Kyoto, tapi korang nak tetap nampak kemas. Tip saya, kot pink ni ada dua versi, dan ramai tak perasan beza dia sebenarnya cuma dekat dalam je.",
+      "closing_line": "Beza dia, versi tambahan kapas ada lapisan dalam bertekat, tapi luar dia sama je, tak nampak kembang. Musim luruh korang pilih yang biasa, musim sejuk ambil kapas. Dua-dua ada dekat beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "scenario",
+      "delivery_style": "insider_tip",
+      "hook_score": 100
     }
   ]
 }
