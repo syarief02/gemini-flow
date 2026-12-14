@@ -1336,6 +1336,16 @@
       "hook_format": "scenario",
       "delivery_style": "insider_tip",
       "hook_score": 100
+    },
+    {
+      "product": "Kot Jaket Bawah Bertudung Dilapisi Bulu Musim Sejuk, Untuk Wanita, Hangat dan Tebal, dengan Tali Serut, Parka Jalan Kasual",
+      "timestamp": "2026-12-14T23:30:56.703675+08:00",
+      "opening_line": "Tunggu sampai korang nampak belakang jaket parka ni. Depan dia memang dah cantik, ada bulu dekat hud, ada poket besar, tapi serius, bahagian yang saya paling suka korang belum nampak lagi.",
+      "closing_line": "Sekarang korang faham kenapa saya suruh tunggu? Dalam dia pun penuh bulu, memang untuk trip musim sejuk. Saya ambil kopi, korang pula nak putih, khaki ke hitam? Pilih dekat beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "turn_reveal",
+      "delivery_style": "playful_tease",
+      "hook_score": 100
     }
   ]
 }
