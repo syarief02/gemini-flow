@@ -299,5 +299,16 @@
     "created": "2026-12-14 23:15",
     "scene3_url": "https://flow.google.com/u/1/project/3201666f-eb5c-4cef-8750-82d404482ce1",
     "note": "Main account had 65 credits (2 clips); Scene 3 rendered in Google slot /u/1 (50 credits), per the user's 2026-12-12 rule."
+  },
+  "apricot_petite_wool_coat": {
+    "name": "Apricot Petite Wool Coat",
+    "url": "https://flow.google.com/u/0/project/6f0aa826-1053-489d-97f9-7ab21a9988d8",
+    "created": "2026-12-14 23:54",
+    "scene1_url": "https://flow.google.com/u/2/project/a114089e-8b30-490b-a7ff-cf7775c9a578",
+    "note": "Main account had 5 credits and /u/1 had 20, so each scene was rendered in its own Google slot: S1 /u/2, S2 /u/5 (first take in /u/3 had a pointing hand), S3 /u/6 (first take in /u/4 also had a hand lift) (50 credits each), per the user's 2026-12-12 rule. Keyframes are in the main project.",
+    "scene2_url": "https://flow.google.com/u/5/project/5d480932-346e-44eb-a532-e025a5e9c4f1",
+    "scene3_url": "https://flow.google.com/u/6/project/91c563a3-870d-40dc-9f1d-f04f053fc82c",
+    "scene2_first_take_url": "https://flow.google.com/u/3/project/81afadff-fd2e-4023-a2fd-171f4f7a5ef1",
+    "scene3_first_take_url": "https://flow.google.com/u/4/project/ff26112b-7fc2-4704-ab03-b52e345251e7"
   }
 }

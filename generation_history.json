@@ -1346,6 +1346,16 @@
       "hook_format": "turn_reveal",
       "delivery_style": "playful_tease",
       "hook_score": 100
+    },
+    {
+      "product": "Women's wool coat, new autumn/winter style, petite size, thickened, Korean-style, slim-fit, elegant, mid-length wool coat Jackets Tops",
+      "timestamp": "2026-12-15T00:21:11.747374+08:00",
+      "opening_line": "Ni untuk geng petite yang pakai kot labuh macam selimut. Serius, korang tak salah, kot tu yang terlalu panjang. Yang ni atas lutut je, dan ada satu helah dekat bahu dia.",
+      "closing_line": "Haa, mana ada rupa selimut lagi, kan? Dua poket besar pun ada, senang masa trip musim luruh. Semak carta saiz ikut berat badan dulu tau, saya pilih aprikot dekat beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "identity_callout",
+      "delivery_style": "excited_bestie",
+      "hook_score": 100
     }
   ]
 }
