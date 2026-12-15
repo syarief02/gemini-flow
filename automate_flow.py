@@ -291,9 +291,15 @@ async def create_flow_project(browser, name: str, account: str = DEFAULT_FLOW_AC
     await page.goto(f"https://flow.google.com/?pli=1&authuser={account}", wait_until="domcontentloaded")
     new_btn = page.locator("button").filter(has_text=re.compile(r"New project", re.I)).first
     try:
-        await new_btn.wait_for(timeout=20000)
+        await new_btn.wait_for(timeout=12000)
     except Exception:
-        raise FlowError("Flow home page has no 'New project' button (signed out, or the UI changed).")
+        # Since 2026-12-15 the home page opens on "Quick flows"; the button lives under the "Projects" tab.
+        try:
+            await dismiss_flow_modals(page)
+            await page.locator("button, a, [role='tab']").filter(has_text=re.compile(r"^\W*(grid_view)?\s*Projects\s*$")).first.click(timeout=8000)
+            await new_btn.wait_for(timeout=12000)
+        except Exception:
+            raise FlowError("Flow home page has no 'New project' button (signed out, or the UI changed).")
     await dismiss_flow_modals(page)
     await new_btn.click()
     try:

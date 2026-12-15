@@ -1356,6 +1356,16 @@
       "hook_format": "identity_callout",
       "delivery_style": "excited_bestie",
       "hook_score": 100
+    },
+    {
+      "product": "Jaket Bulu Wanita Panjang Longgar Gaya Korea Hepburn Musim Sejuk 2026 Jackets Tops Jersey",
+      "timestamp": "2026-12-15T11:21:32.893043+08:00",
+      "opening_line": "Ada tiga sebab kot unta ni saya pilih untuk trip musim sejuk. Pertama, potongan dia longgar, jadi sweater tebal pun muat dalam, tapi korang tetap nampak kemas, tak kembang.",
+      "closing_line": "Ketiga, bahu dia jatuh rendah dan lengan berlipat, pakai dengan seluar krim pun nampak mewah. Jadi tiga sebab, satu kot. Tip saya, korang semak panjang dia dalam carta saiz dekat beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "numbered",
+      "delivery_style": "confident_stylist",
+      "hook_score": 100
     }
   ]
 }

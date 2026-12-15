@@ -310,5 +310,14 @@
     "scene3_url": "https://flow.google.com/u/6/project/91c563a3-870d-40dc-9f1d-f04f053fc82c",
     "scene2_first_take_url": "https://flow.google.com/u/3/project/81afadff-fd2e-4023-a2fd-171f4f7a5ef1",
     "scene3_first_take_url": "https://flow.google.com/u/4/project/ff26112b-7fc2-4704-ab03-b52e345251e7"
+  },
+  "camel_long_double_breasted_coat": {
+    "name": "Camel Long Double-Breasted Coat",
+    "url": "https://flow.google.com/u/0/project/109c240f-e9ca-47f8-9bc5-41f019b10a8e",
+    "created": "2026-12-15 11:14",
+    "scene1_url": "https://flow.google.com/u/2/project/afd49d01-1ceb-40e7-a016-d49c832941ec",
+    "note": "Main account had 5 credits, so each scene was rendered in its own Google slot with 50 credits: S1 /u/2, S2 /u/4, S3 /u/7, per the user's 2026-12-12 rule. Keyframes are in the main project.",
+    "scene2_url": "https://flow.google.com/u/4/project/5b9964f2-c576-48aa-8517-78a73605fa8f",
+    "scene3_url": "https://flow.google.com/u/7/project/5c128a42-f575-4ebe-9e16-e7ab842109d4"
   }
 }
