@@ -319,5 +319,13 @@
     "note": "Main account had 5 credits, so each scene was rendered in its own Google slot with 50 credits: S1 /u/2, S2 /u/4, S3 /u/7, per the user's 2026-12-12 rule. Keyframes are in the main project.",
     "scene2_url": "https://flow.google.com/u/4/project/5b9964f2-c576-48aa-8517-78a73605fa8f",
     "scene3_url": "https://flow.google.com/u/7/project/5c128a42-f575-4ebe-9e16-e7ab842109d4"
+  },
+  "red_hooded_puffer_jacket": {
+    "name": "Red Hooded Puffer Jacket",
+    "url": "https://flow.google.com/u/0/project/41586190-d780-4952-8ab2-69c9c04a8848",
+    "created": "2026-12-16 17:20",
+    "scene2_url": "https://flow.google.com/u/1/project/e35c9706-4e9b-4c7a-ae51-c6719910da99",
+    "scene3_url": "https://flow.google.com/u/2/project/b434e725-af67-43fe-a169-6db99795b85d",
+    "note": "Main account had 55 credits (1 clip): Scene 1 rendered in the main project; Scene 2 in Google slot /u/1 and Scene 3 in /u/2 (50 credits each), per the user's 2026-12-12 rule. Keyframes generated in the main project (Nano Banana 3, 0 credits)."
   }
 }
