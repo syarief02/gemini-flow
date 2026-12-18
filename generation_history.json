@@ -1376,6 +1376,16 @@
       "hook_format": "dont_buy",
       "delivery_style": "honest_sister",
       "hook_score": 100
+    },
+    {
+      "product": "Kot Bulu, Lebih Tebal, Bersaiz Besar, Longgar, dengan Kolar Barat",
+      "timestamp": "2026-12-18T09:00:38.313482+08:00",
+      "opening_line": "Ada satu detail yang buat kot tebal ni nampak mahal. Bukan warna krim dia, bukan butang dia pun. Serius, korang cuba teka dulu, sebab saya sendiri lambat perasan benda ni.",
+      "closing_line": "Siapa sangka kot tebal boleh nampak sekemas ni, kan? Dalam dia pun ada lapisan berkuilt. Saya team aprikot, korang pula team hitam ke? Potongan dia besar, tengok ukuran dulu dekat beg kuning.",
+      "hook_archetype": "The Price-Quality Myth-Buster",
+      "hook_format": "detail_tease",
+      "delivery_style": "confident_stylist",
+      "hook_score": 100
     }
   ]
 }
