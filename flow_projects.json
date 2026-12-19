@@ -337,5 +337,13 @@
     "scene1_hand_lift_take_url": "https://flow.google.com/u/1/project/3d9c1900-da10-443b-b4db-f4eacfef3c4a",
     "scene1_url": "https://flow.google.com/u/4/project/80fdd6cf-8214-498e-8fe0-8c9a824e6e92",
     "note": "Each used scene was rendered in its own Google slot with 50 credits: S1 /u/4, S2 /u/2, S3 /u/3, per the user's 2026-12-12 rule. Unused Scene 1 takes: main project (old wording) and /u/1 (hand lift). Keyframes generated in the main project (Nano Banana 3, 0 credits)."
+  },
+  "burgundy_short_puffer_jacket": {
+    "name": "Burgundy Short Puffer Jacket",
+    "url": "https://flow.google.com/u/0/project/3242b5ca-c28d-4fef-af34-e991f0011896",
+    "created": "2026-12-19 11:12",
+    "scene2_url": "https://flow.google.com/u/1/project/d6930120-38f2-431d-ac14-8c0b92545a4f",
+    "scene3_url": "https://flow.google.com/u/2/project/9581fa73-eeaf-4be3-b220-c544a7d67348",
+    "note": "Main account had 55 credits (1 clip): Scene 1 rendered in the main project; Scene 2 in Google slot /u/1 and Scene 3 in /u/2 (50 credits each), per the user's 2026-12-12 rule. Keyframes generated in the main project (Nano Banana 3, 0 credits)."
   }
 }
