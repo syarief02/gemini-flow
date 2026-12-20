@@ -345,5 +345,13 @@
     "scene2_url": "https://flow.google.com/u/1/project/d6930120-38f2-431d-ac14-8c0b92545a4f",
     "scene3_url": "https://flow.google.com/u/2/project/9581fa73-eeaf-4be3-b220-c544a7d67348",
     "note": "Main account had 55 credits (1 clip): Scene 1 rendered in the main project; Scene 2 in Google slot /u/1 and Scene 3 in /u/2 (50 credits each), per the user's 2026-12-12 rule. Keyframes generated in the main project (Nano Banana 3, 0 credits)."
+  },
+  "black_hepburn_petite_coat": {
+    "name": "Black Hepburn Petite Coat",
+    "url": "https://flow.google.com/u/0/project/d2ed3872-0ff2-4155-8dd4-4eba2da7815f",
+    "created": "2026-12-20 09:31",
+    "scene2_url": "https://flow.google.com/u/1/project/5f8cc5d8-440e-43bf-9f9f-0683dfc6b94b",
+    "scene3_url": "https://flow.google.com/u/3/project/8c9cde9f-72f5-4345-badd-8f57e718a02e",
+    "note": "Scene 2 rendered in /u/1 and Scene 3 in /u/3 (30 credits each; the main account had 55)"
   }
 }
