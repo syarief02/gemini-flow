@@ -353,5 +353,13 @@
     "scene2_url": "https://flow.google.com/u/1/project/5f8cc5d8-440e-43bf-9f9f-0683dfc6b94b",
     "scene3_url": "https://flow.google.com/u/3/project/8c9cde9f-72f5-4345-badd-8f57e718a02e",
     "note": "Scene 2 rendered in /u/1 and Scene 3 in /u/3 (30 credits each; the main account had 55)"
+  },
+  "burnt_orange_long_hooded_parka": {
+    "name": "Burnt Orange Long Hooded Parka",
+    "url": "https://flow.google.com/u/0/project/5002eade-f579-4907-b8bb-44031d41fb15",
+    "created": "2026-12-20 21:10",
+    "scene2_url": "https://flow.google.com/u/1/project/4c11cf29-1bc6-41e5-b5e5-771a542eaa1c",
+    "scene3_url": "https://flow.google.com/u/2/project/6bd0af06-69b2-40ec-b37e-87ce79c8f635",
+    "note": "Scene 2 rendered in /u/1 and Scene 3 in /u/2 (30 credits each; the main account had 55)"
   }
 }
