@@ -1416,6 +1416,16 @@
       "hook_format": "confession",
       "delivery_style": "insider_tip",
       "hook_score": 100
+    },
+    {
+      "product": "Pakaian Kapas Kulit PU, Pakaian Musim Sejuk Wanita, Kolar Pendek, Tebal, Pakaian Roti Kolar Berdiri, Kot Hangat Kecil, Boleh Dicuci, Jualan Panas",
+      "timestamp": "2026-12-22T06:30:38.359361+08:00",
+      "opening_line": "Kenapa kita selalu kena pilih antara nampak bergaya dengan rasa hangat? Jaket kulit memang cantik, tapi nipis. Puffer pula hangat, tapi buat badan nampak kembang. Eh, yang ni lain.",
+      "closing_line": "Bergaya dapat, hangat pun dapat, kan? Hujung bawah dia ada tali serut, boleh ketatkan bila angin kuat. Saiz dia M sampai XL je, padankan dengan berat korang, terus ke beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "direct_question",
+      "delivery_style": "excited_bestie",
+      "hook_score": 100
     }
   ]
 }

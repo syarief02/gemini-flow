@@ -361,5 +361,13 @@
     "scene2_url": "https://flow.google.com/u/1/project/4c11cf29-1bc6-41e5-b5e5-771a542eaa1c",
     "scene3_url": "https://flow.google.com/u/2/project/6bd0af06-69b2-40ec-b37e-87ce79c8f635",
     "note": "Scene 2 rendered in /u/1 and Scene 3 in /u/2 (30 credits each; the main account had 55)"
+  },
+  "coffee_pu_leather_cropped_puffer": {
+    "name": "Coffee PU Leather Cropped Puffer",
+    "url": "https://flow.google.com/u/0/project/a8c1f6ce-82cc-4e12-a32f-91c561803d4e",
+    "created": "2026-12-22 06:16",
+    "scene2_url": "https://flow.google.com/u/1/project/7ccf0b3c-f329-4615-9a1b-263b42b0ba06",
+    "scene3_url": "https://flow.google.com/u/2/project/5e0c54df-03cf-461f-a09c-a2443cd227a2",
+    "note": "Scene 1 in /u/0, Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; /u/0 had 55, the others 50)"
   }
 }
