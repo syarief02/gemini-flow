@@ -369,5 +369,13 @@
     "scene2_url": "https://flow.google.com/u/1/project/7ccf0b3c-f329-4615-9a1b-263b42b0ba06",
     "scene3_url": "https://flow.google.com/u/2/project/5e0c54df-03cf-461f-a09c-a2443cd227a2",
     "note": "Scene 1 in /u/0, Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; /u/0 had 55, the others 50)"
+  },
+  "khaki_hooded_padded_coat": {
+    "name": "Khaki Hooded Padded Coat",
+    "url": "https://flow.google.com/u/0/project/6fffb371-0a36-40b9-8a21-a949a6926830",
+    "created": "2026-12-23 18:41",
+    "scene2_url": "https://flow.google.com/u/1/project/2398396a-7049-4535-910a-7261e2174596",
+    "scene3_url": "https://flow.google.com/u/2/project/0263730a-192b-470f-bffd-f17f8e804f51",
+    "note": "Scene 1 in /u/0, Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; /u/0 had 55, the others 50)"
   }
 }
