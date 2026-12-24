@@ -1436,6 +1436,16 @@
       "hook_format": "identity_callout",
       "delivery_style": "playful_tease",
       "hook_score": 100
+    },
+    {
+      "product": "Jaket Kapas Bawah, Gaya Pendek, Fesyen, Gaya Korea, Longgar, dengan Kolar Bulu, Pakaian Luar Tebal, Jaket Berpad Kapas Elegan, Musim Sejuk 2025 Ketibaan Baru",
+      "timestamp": "2026-12-24T20:30:24.620081+08:00",
+      "opening_line": "Tiga sebab jaket pendek ni wajib masuk beg trip musim sejuk. Pertama, kolar bulu dia besar dan lembut, peluk leher sampai ke bahu, jadi saya rasa tak payah dah bawa skarf tebal.",
+      "closing_line": "Ketiga, potongan dia pendek paras pinggul, jadi skirt labuh korang tetap nampak, tak tenggelam dalam jaket. Warna kopi pilihan saya, hitam pun ada. Saiz ikut berat badan, semak dalam beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "numbered",
+      "delivery_style": "confident_stylist",
+      "hook_score": 100
     }
   ]
 }

@@ -377,5 +377,13 @@
     "scene2_url": "https://flow.google.com/u/1/project/2398396a-7049-4535-910a-7261e2174596",
     "scene3_url": "https://flow.google.com/u/2/project/0263730a-192b-470f-bffd-f17f8e804f51",
     "note": "Scene 1 in /u/0, Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; /u/0 had 55, the others 50)"
+  },
+  "fur_collar_short_padded_jacket": {
+    "name": "Fur Collar Short Padded Jacket",
+    "url": "https://flow.google.com/u/0/project/4e419df0-7206-471f-9454-7409cdf17e62",
+    "created": "2026-12-24 20:24",
+    "scene2_url": "https://flow.google.com/u/1/project/bbc31fdf-002e-4789-99cb-8c85141771df",
+    "scene3_url": "https://flow.google.com/u/2/project/429b6122-c04e-4455-9dc8-174efe7504ea",
+    "note": "Scene 1 in /u/0, Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; /u/0 had 55, the others 50)"
   }
 }
