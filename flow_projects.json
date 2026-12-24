@@ -385,5 +385,14 @@
     "scene2_url": "https://flow.google.com/u/1/project/bbc31fdf-002e-4789-99cb-8c85141771df",
     "scene3_url": "https://flow.google.com/u/2/project/429b6122-c04e-4455-9dc8-174efe7504ea",
     "note": "Scene 1 in /u/0, Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; /u/0 had 55, the others 50)"
+  },
+  "mint_hooded_midlength_puffer": {
+    "name": "Mint Hooded Mid-Length Puffer",
+    "url": "https://flow.google.com/u/0/project/e8dbad36-2b53-4e1a-b173-f8f64d29bd78",
+    "created": "2026-12-24 21:22",
+    "scene1_url": "https://flow.google.com/u/3/project/db580ce4-1e52-4a5c-b577-87d33d0b4bf3",
+    "scene2_url": "https://flow.google.com/u/4/project/ccd1a084-9d9f-4dd1-9d8c-86a2a3f3e09f",
+    "scene3_url": "https://flow.google.com/u/5/project/1992f9b7-936e-472f-b1a2-dfce1eb55fa1",
+    "note": "Keyframes in /u/0 (0 credits; it had 25 left). Scene 1 in /u/3, Scene 2 in /u/4, Scene 3 in /u/5 (30 credits each; each had 50)"
   }
 }

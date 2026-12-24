@@ -1446,6 +1446,16 @@
       "hook_format": "numbered",
       "delivery_style": "confident_stylist",
       "hook_score": 100
+    },
+    {
+      "product": "2025 Winter Cotton Jacket Mid-Length New Loose Cotton Coat Korean Style Loose Warm Thickened Padded Jacket",
+      "timestamp": "2026-12-24T21:27:32.399422+08:00",
+      "opening_line": "Dekat Pulau Nami, salji turun, tapi gambar korang semua nampak kelabu. Tip saya, pakai warna pastel macam hijau pudina ni, sebab warna lembut macam ni paling menyerlah atas salji putih.",
+      "closing_line": "Akhir sekali, potongan dia longgar, jadi korang senang pakai sweater kat dalam. Gambar cantik, badan pun hangat. Ada hijau, pink dan hitam, M sampai tiga XL, semua dalam beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "scenario",
+      "delivery_style": "insider_tip",
+      "hook_score": 100
     }
   ]
 }
