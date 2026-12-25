@@ -4,7 +4,7 @@
 # AI agents MUST check this file AND search online for the latest updates
 # BEFORE generating any content. If new rules are found, update this file.
 #
-# Last Verified: 2026-12-19
+# Last Verified: 2026-12-26
 
 ---
 
@@ -125,6 +125,7 @@ These are rules we enforce on ourselves to maintain a clean account health:
 
 | Date | Change | Source |
 |------|--------|--------|
+| 2026-12-26 | Live compliance review (7-day refresh): no new Malaysia-specific TikTok Shop, affiliate or AIGC rule found since 2026-12-19. Latest items found are a third-party seller guide (2026-12-17) and the Cross-Border Seller Academy AIGC update (2026-11-13), which restates our rules (accurate product depiction, disclose AI content). The US ban on AI voices in livestreams and shoppable videos is still reported for the US only, so it stays a watch item. | Web search (Rewarx and Switcher Studio on the AI-voice rule, Auditsocials and PodVector on TikTok Shop AIGC rules, Affiverse on affiliate trust, Dec 2026) |
 | 2026-12-19 | Live compliance review: no new Malaysia-specific TikTok Shop, affiliate or AIGC rule found since 2026-12-16. Noted for context only: TikTok Shop Singapore's Creator Enforcement Policy (2026-09-21, per a third-party report) can freeze a creator's commission for up to 90 days for some violations; not found for Malaysia. US AI-voice ban remains a watch item. | Web search (TT123 on Singapore enforcement, PPC Land and PYMNTS on TikTok Shop US rules, CedCommerce on AIGC guidance) |
 | 2026-12-16 | Live compliance review: no new Malaysia-specific TikTok Shop, affiliate or AIGC rule found since 2026-12-09. Added a watch item: TikTok Shop US bans AI-generated voices in livestreams and shoppable videos (US Academy, May 2026); not found for Malaysia, so the current pipeline (AI voice + AIGC toggle) is unchanged. Also noted: TikTok Shop Malaysia order cut-off for Standard Shipping moves to 2:00 PM from 2026-12-16 (seller-side, no effect on creator content). | Web search (PPC Land and PYMNTS on TikTok Shop US AI-voice rule, June 2026; BigSeller on TikTok Shop MY fulfilment timelines, Dec 2026) |
 | 2026-12-09 | Live compliance review: no new Malaysia-specific TikTok Shop or AIGC rule found since 2026-12-02. Added: brands can set stricter affiliate terms than TikTok and forbid AI-generated videos for their products (reported SharkNinja case), so check the seller's affiliate terms when a brand states this. Zero-direct-price rule and AIGC toggle reminder unchanged. | Web search (Newswav/WSJ report on brands and TikTok Shop AI content, Affiverse, eMarketer, Dec 2026) |
