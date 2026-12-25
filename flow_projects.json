@@ -394,5 +394,14 @@
     "scene2_url": "https://flow.google.com/u/4/project/ccd1a084-9d9f-4dd1-9d8c-86a2a3f3e09f",
     "scene3_url": "https://flow.google.com/u/5/project/1992f9b7-936e-472f-b1a2-dfce1eb55fa1",
     "note": "Keyframes in /u/0 (0 credits; it had 25 left). Scene 1 in /u/3, Scene 2 in /u/4, Scene 3 in /u/5 (30 credits each; each had 50)"
+  },
+  "wine_red_pu_leather_jacket": {
+    "name": "Wine Red PU Leather Jacket",
+    "url": "https://flow.google.com/u/0/project/545a59aa-89b1-49cc-97e9-bef5dbc58ab1",
+    "created": "2026-12-25 18:58",
+    "scene1_url": "https://flow.google.com/u/1/project/aa4990c9-aaed-47e6-98b9-63a39a3a3f75",
+    "scene2_url": "https://flow.google.com/u/2/project/6cda315e-4436-452e-b47f-5210adc0154e",
+    "scene3_url": "https://flow.google.com/u/3/project/e72dd4c5-c8ee-4ac2-b7dd-381093978356",
+    "note": "Keyframes in /u/0 (0 credits; it had 25 left). Scene 1 in /u/1, Scene 2 in /u/2, Scene 3 in /u/3 (30 credits each; each had 50)"
   }
 }

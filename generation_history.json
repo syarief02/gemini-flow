@@ -1456,6 +1456,16 @@
       "hook_format": "scenario",
       "delivery_style": "insider_tip",
       "hook_score": 100
+    },
+    {
+      "product": "2025 New Women's Leather Jacket Casual Short Mom Jacket Haining Leather Jacket for Middle-aged and Elderly",
+      "timestamp": "2026-12-25T19:06:37.045261+08:00",
+      "opening_line": "Jangan beli jaket ni kalau korang memang cari kulit asli. Ni PU, saya jujur je, tapi warna wine dengan kolar macam kemeja ni, bila pakai dengan tudung, terus nampak anggun.",
+      "closing_line": "Jadi kalau korang okay dengan PU, ni jaket yang saya pakai bila keluar malam. Pasal saiz, XL dia sebenarnya untuk badan kecil, jadi korang semak carta berat dalam beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "dont_buy",
+      "delivery_style": "honest_sister",
+      "hook_score": 100
     }
   ]
 }
