@@ -403,5 +403,13 @@
     "scene2_url": "https://flow.google.com/u/2/project/6cda315e-4436-452e-b47f-5210adc0154e",
     "scene3_url": "https://flow.google.com/u/3/project/e72dd4c5-c8ee-4ac2-b7dd-381093978356",
     "note": "Keyframes in /u/0 (0 credits; it had 25 left). Scene 1 in /u/1, Scene 2 in /u/2, Scene 3 in /u/3 (30 credits each; each had 50)"
+  },
+  "blue_fur_hood_fleece_parka": {
+    "name": "Blue Fur Hood Fleece Parka",
+    "url": "https://flow.google.com/u/0/project/95687662-f106-47c9-a755-b1a0aa47bdf4",
+    "created": "2026-12-26 05:13",
+    "scene2_url": "https://flow.google.com/u/4/project/513ffad5-5e95-456e-8a01-48ddb07f23c2",
+    "scene3_url": "https://flow.google.com/u/5/project/cc7148bc-6543-4737-946b-7556efa6bf1d",
+    "note": "Keyframes and Scene 1 in /u/0 (it had 55 credits). Scene 2 in /u/4, Scene 3 in /u/5 (30 credits each; each had 50)"
   }
 }

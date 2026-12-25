@@ -1466,6 +1466,16 @@
       "hook_format": "dont_buy",
       "delivery_style": "honest_sister",
       "hook_score": 100
+    },
+    {
+      "product": "Kot Kapas Wanita Gaya Eropah dan Amerika Baru Musim Sejuk 2025 dengan Kolar Bulu Besar dan Lapisan Fleece.",
+      "timestamp": "2026-12-26T05:22:33.083379+08:00",
+      "opening_line": "Kot biru ni ada satu benda comel dekat belakang, tunggu saya pusing. Depan dia dah cantik, hud bulu besar dan lapisan dalam pun sama biru, tapi belakang dia yang buat saya senyum.",
+      "closing_line": "Berbaloi kan tunggu saya pusing tadi? Saya pilih biru sebab dia ceria, tapi ada hitam, merah, khaki, kopi dan hijau juga. Saiz M sampai enam XL, carta berat ada dalam beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "turn_reveal",
+      "delivery_style": "playful_tease",
+      "hook_score": 100
     }
   ]
 }
