@@ -411,5 +411,13 @@
     "scene2_url": "https://flow.google.com/u/4/project/513ffad5-5e95-456e-8a01-48ddb07f23c2",
     "scene3_url": "https://flow.google.com/u/5/project/cc7148bc-6543-4737-946b-7556efa6bf1d",
     "note": "Keyframes and Scene 1 in /u/0 (it had 55 credits). Scene 2 in /u/4, Scene 3 in /u/5 (30 credits each; each had 50)"
+  },
+  "oatmeal_doll_collar_coat": {
+    "name": "Oatmeal Doll Collar Coat",
+    "url": "https://flow.google.com/u/0/project/528ef2d6-aa11-4fb8-93d0-51a781328f2f",
+    "created": "2026-12-28 04:43",
+    "scene2_url": "https://flow.google.com/u/1/project/a09f5cad-30b3-4f1c-91c3-3bd5e7d1adc6",
+    "scene3_url": "https://flow.google.com/u/2/project/3b24da79-fa61-4e87-90b0-e872a6c5e73e",
+    "note": "Keyframes and Scene 1 in /u/0 (it had 55 credits). Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; each had 50)"
   }
 }
