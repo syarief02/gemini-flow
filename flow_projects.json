@@ -419,5 +419,13 @@
     "scene2_url": "https://flow.google.com/u/1/project/a09f5cad-30b3-4f1c-91c3-3bd5e7d1adc6",
     "scene3_url": "https://flow.google.com/u/2/project/3b24da79-fa61-4e87-90b0-e872a6c5e73e",
     "note": "Keyframes and Scene 1 in /u/0 (it had 55 credits). Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; each had 50)"
+  },
+  "grey_fur_cuff_cape_coat": {
+    "name": "Grey Fur Cuff Cape Coat",
+    "url": "https://flow.google.com/u/0/project/3d03610d-e1de-4a93-996c-0e8e2b8a003a",
+    "created": "2026-12-29 16:48",
+    "scene2_url": "https://flow.google.com/u/1/project/1f96c99f-8f7a-41c7-9100-5e64d525038e",
+    "scene3_url": "https://flow.google.com/u/2/project/5b9d902a-8e6a-4248-bf27-20e3bfe54b82",
+    "note": "Keyframes and Scene 1 in /u/0 (it had 55 credits). Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; each had 50)"
   }
 }
