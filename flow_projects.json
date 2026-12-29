@@ -427,5 +427,13 @@
     "scene2_url": "https://flow.google.com/u/1/project/1f96c99f-8f7a-41c7-9100-5e64d525038e",
     "scene3_url": "https://flow.google.com/u/2/project/5b9d902a-8e6a-4248-bf27-20e3bfe54b82",
     "note": "Keyframes and Scene 1 in /u/0 (it had 55 credits). Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; each had 50)"
+  },
+  "pink_faux_fur_cropped_jacket": {
+    "name": "Pink Faux Fur Cropped Jacket",
+    "url": "https://flow.google.com/u/0/project/86527766-2e94-4c2f-a895-e79d304c4490",
+    "created": "2026-12-30 06:24",
+    "scene2_url": "https://flow.google.com/u/3/project/1f4c45de-0005-4163-8843-5f7e2eca32e1",
+    "scene3_url": "https://flow.google.com/u/4/project/52555b13-4455-4a36-94d9-6a757a455403",
+    "note": "Keyframes and Scene 1 in /u/0 (it had 55 credits). Scene 2 in /u/3, Scene 3 in /u/4 (30 credits each; each had 50; /u/1 and /u/2 had only 20)"
   }
 }
