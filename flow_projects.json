@@ -435,5 +435,13 @@
     "scene2_url": "https://flow.google.com/u/3/project/1f4c45de-0005-4163-8843-5f7e2eca32e1",
     "scene3_url": "https://flow.google.com/u/4/project/52555b13-4455-4a36-94d9-6a757a455403",
     "note": "Keyframes and Scene 1 in /u/0 (it had 55 credits). Scene 2 in /u/3, Scene 3 in /u/4 (30 credits each; each had 50; /u/1 and /u/2 had only 20)"
+  },
+  "khaki_quilted_pocket_parka": {
+    "name": "Khaki Quilted Pocket Parka",
+    "url": "https://flow.google.com/u/0/project/588ff36d-8574-4c03-ad81-5c981370ad3c",
+    "created": "2026-12-31 04:58",
+    "scene2_url": "https://flow.google.com/u/1/project/b3568994-3848-4f3e-8b35-e6387d76e904",
+    "scene3_url": "https://flow.google.com/u/2/project/6e9698ae-3240-472f-9164-f2e88f76f55c",
+    "note": "Keyframes and Scene 1 in /u/0 (it had 55 credits). Scene 2 in /u/1, Scene 3 in /u/2 (30 credits each; each had 50)"
   }
 }
