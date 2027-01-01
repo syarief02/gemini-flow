@@ -452,5 +452,10 @@
     "scene3_url": "https://flow.google.com/u/2/project/a235c3a6-feb8-489b-a7ff-900aedb672e6",
     "note": "Keyframes and Scene 1 in /u/0 (it had 55 credits). Scene 3 in /u/2, Scene 2 in /u/3 (30 credits each; each had 50). Scene 2's first take in /u/1 was not used: her left hand drifted toward the front of the coat at 1.2-1.8s",
     "scene2_first_take_url": "https://flow.google.com/u/1/project/fb5888ed-f2fa-4f62-863b-2443acfa3c38"
+  },
+  "yellow_fur_hood_short_puffer": {
+    "name": "Yellow Fur Hood Short Puffer",
+    "url": "https://flow.google.com/u/0/project/26edbd7e-dc0f-483b-b1e7-96653c4d5b73",
+    "created": "2027-01-02 03:55"
   }
 }

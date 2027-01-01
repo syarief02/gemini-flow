@@ -13,8 +13,9 @@ script turns them into ONE post-ready 9:16 MP4, so nothing is left for CapCut:
      close-up, not the same full-body shot as every other video) and a punch-in on the Scene 2
      detail beat while she keeps talking.
   4. Lays the Suno instrumental under her voice, ducked while she talks, loudness -14 LUFS.
-  5. Burns in Malay subtitles from the spoken lines; the hook sentence shows as a yellow text box
-     while she says it (most viewers start muted). Text sits over her legs, never her face.
+  5. Burns in Malay subtitles from the spoken lines, in one style from the first word to the last
+     (most viewers start muted). Text sits over her legs, never her face. Until 2027-01-02 the hook
+     sentence was a yellow text box; the user asked for uniform subtitles (--hook-box brings it back).
   6. Writes final/<prefix>_final.mp4 (1080x1920, 30fps, under Gmail's 25 MB), a QA contact sheet
      final/<prefix>/qa_sheet.jpg, and records final_video in generations/<prefix>.json.
      reply_gmail.py --prefix <prefix> attaches that MP4 to the caption reply (Step 7).
@@ -393,8 +394,9 @@ def hook_sentence(line: str) -> str:
 
 def build_ass(dialogue: dict[int, str], spans: dict[int, tuple[float, float]], offsets: dict[int, float],
               hook: str | None, subs: bool) -> str:
-    """The hook shows as a yellow box while she says the hook sentence (min 2.2s), in the subtitle zone
-    so it never covers her face or the garment; normal subtitles carry on from the next sentence."""
+    """Subtitles for all 3 scenes in one style. With hook set (--hook-box only), the hook sentence shows
+    instead as a yellow box while she says it (min 2.2s), in the subtitle zone so it never covers her
+    face or the garment; normal subtitles carry on from the next sentence."""
     events = []
     for scene in (1, 2, 3):
         line = dialogue[scene]
@@ -515,7 +517,10 @@ def main() -> int:
     ap.add_argument("--bgm-track", type=int, default=1, help="Which recorded Suno track to use (1 or 2)")
     ap.add_argument("--no-bgm", action="store_true", help="Voice only")
     ap.add_argument("--no-subs", action="store_true", help="No burned-in subtitles")
-    ap.add_argument("--no-hook-text", action="store_true", help="No on-screen hook text")
+    ap.add_argument("--hook-box", action="store_true",
+                    help="Show the hook sentence as a yellow box instead of a normal subtitle "
+                         "(off by default since 2027-01-02: the user wants uniform subtitles)")
+    ap.add_argument("--no-hook-text", action="store_true", help=argparse.SUPPRESS)  # old flag: now the default
     ap.add_argument("--no-motion", action="store_true", help="No zooms")
     ap.add_argument("--wait", type=int, default=0, help="Seconds to keep checking Flow for finished renders")
     ap.add_argument("--qa-only", action="store_true", help="Download and check the clips, don't render")
@@ -564,11 +569,11 @@ def main() -> int:
     out = FINAL_DIR / f"{args.prefix}_final.mp4"
     print(f"\nRendering {out.relative_to(WORKSPACE)} (BGM: {bgm.name if bgm else 'none'}) ...")
     result = render(chosen, record, bgm, work, out, subs=not args.no_subs,
-                    hook_text=not args.no_hook_text, motion=not args.no_motion)
+                    hook_text=args.hook_box and not args.no_hook_text, motion=not args.no_motion)
     if result["size_mb"] > GMAIL_MAX_MB:
         print(f"  {result['size_mb']} MB is over Gmail's limit; re-encoding smaller.")
         result = render(chosen, record, bgm, work, out, subs=not args.no_subs,
-                        hook_text=not args.no_hook_text, motion=not args.no_motion, crf=24, maxrate="4M")
+                        hook_text=args.hook_box and not args.no_hook_text, motion=not args.no_motion, crf=24, maxrate="4M")
     rel = out.relative_to(WORKSPACE).as_posix()
     update_record(args.prefix, final_video=rel, flow_status="all_scenes_rendered_and_checked", assembly={
         "assembled_at": datetime.now().astimezone().isoformat(timespec="seconds"),

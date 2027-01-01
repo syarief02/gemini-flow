@@ -12,7 +12,7 @@ Given a single TikTok Shop product URL, the complete pipeline automatically exec
 2. **TikTok Caption + SEO Hashtags** (Bahasa Melayu Malaysia, policy-safe, 1-click copy box)
 3. **3 Flow AI Video Generations in Browser** (Omni Flash 10s portrait, Frame-to-Video via Brave CDP)
 4. **Suno AI Instrumental BGM Generation in Browser** (Configures and triggers pure instrumental BGM creation on `suno.com/create`)
-5. **One Finished 30s Video** (`assemble_video.py`: downloads and QA-checks the 3 clips, joins them, adds music, subtitles and hook text, writes `final/<prefix>_final.mp4`)
+5. **One Finished 30s Video** (`assemble_video.py`: downloads and QA-checks the 3 clips, joins them, adds music and subtitles, writes `final/<prefix>_final.mp4`)
 6. **Automated Gmail Promo Reply in Browser** (replies to the user's email thread with the clean caption + hashtags, the finished MP4 attached)
 7. **GitHub Record & Asset Tracking** (Full record in `generations/<prefix>.json`, keyframes in `keyframes/`, both committed and pushed)
 8. **Post Results** (`track_performance.py`: the posted link, views and orders per product, ranked by hook format and delivery style)
@@ -541,10 +541,10 @@ python assemble_video.py --prefix <prefix> --bgm <licensed.mp3>   # use a licens
 ```
 - Downloads every clip in the product's Flow project (hover → `<video>` src → download through the signed-in session), QA-checks and orders them (Step 6 §6), and refuses to assemble if any scene has no passing clip (exit 2).
 - Joins the clips (hard cuts are seamless: each clip ends on the next one's start frame). Motion: Scene 1 opens on a close-up of her upper body and eases out to the full outfit in 0.9s (the first frame is no longer the same full-body shot as every other video); Scene 2 punches in on the garment from 2.0s to 4.6s while she keeps talking. `--no-motion` turns this off.
-- Text: the hook sentence shows as a yellow box while she says it, then Malay subtitles from the spoken lines, timed to her speech (silence detection). All text sits at ~65-71% height: never over her face or the garment, clear of TikTok's caption area and buttons.
+- Text: Malay subtitles from the spoken lines, timed to her speech (silence detection), in **one style from the first word to the last** (user decision 2027-01-02: no yellow box on the hook sentence; `--hook-box` brings it back). All text sits at ~65-71% height: never over her face or the garment, clear of TikTok's caption area and buttons.
 - Audio: her voice + the BGM (ducked while she talks), loudness -14 LUFS.
 - Output: `final/<prefix>_final.mp4` (1080x1920, 30fps, under 24 MB for Gmail), `final/<prefix>/qa_sheet.jpg`, `qa.json`; the record gets `final_video`, `assembly` and `flow_status: all_scenes_rendered_and_checked`. `final/` is gitignored.
-- **Before Step 7:** open the QA sheet, and look at a few frames of the final MP4 (hook box, subtitles, punch-in).
+- **Before Step 7:** open the QA sheet, and look at a few frames of the final MP4 (subtitles, punch-in).
 
 ---
 
@@ -669,7 +669,7 @@ python track_performance.py --pending    # assembled/posted products still missi
 | `automate_flow.py` | Flow AI renderer in Brave via Playwright CDP. Enforces settings, attaches frames by exact filename, pixel-verifies both slots, and refuses to submit on any failed check (`--dry-run` to test) |
 | `reply_gmail.py` | Gmail reply in Brave: clean caption + hashtags body, finished MP4 attached (`--dry-run` composes and discards). Refuses captions that fail `record_checks.py` |
 | `create_suno.py` | Automated Suno AI BGM instrumental generator in Brave browser via CDP |
-| `assemble_video.py` | Step 8b: downloads and QA-checks the 3 Flow clips, joins them with motion, BGM, subtitles and hook text into `final/<prefix>_final.mp4`, plus `final/<prefix>/qa_sheet.jpg` |
+| `assemble_video.py` | Step 8b: downloads and QA-checks the 3 Flow clips, joins them with motion, BGM and subtitles into `final/<prefix>_final.mp4`, plus `final/<prefix>/qa_sheet.jpg` |
 | `record_checks.py` | Hard rules as errors (caption structure, hashtags, prices, dashes, Indonesian, hand actions, health claims, invented proof, hook_format/delivery_style). Used by Steps 6, 7 and 9; `--prefix` checks a record |
 | `track_performance.py` | Step 11: post link + views/orders per product; `--report` ranks hook formats and delivery styles; feeds `--hook-brief` |
 | `launch_brave.py` | **The only way to start Brave for automation.** Starts Brave with CDP on port 9222 through WMI (outside the agent's task) and exits; `--restart` reopens a Brave that lacks CDP, `--status` warns when Brave is trapped inside a script's task |

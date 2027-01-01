@@ -1526,6 +1526,16 @@
       "hook_format": "confession",
       "delivery_style": "playful_tease",
       "hook_score": 100
+    },
+    {
+      "product": "Kot kapas musim sejuk pendek untuk individu bertubuh kecil dengan kolar bulu yang boleh tanggal serta potongan ramping, gaya baharu, jaket kapas tebal dan hangat",
+      "timestamp": "2027-01-02T04:01:49.228430+08:00",
+      "opening_line": "Pagi musim sejuk dekat Seoul, semua orang pakai hitam, saya pakai kuning. Serius, gambar korang terus menonjol, tapi warna ni bukan satu-satunya sebab saya jatuh cinta dengan jaket pendek ni.",
+      "closing_line": "Yang paling saya suka, dia pendek paras pinggul je, jadi badan kecil tak tenggelam dalam jaket tebal. Nak paling ceria dalam gambar trip nanti, jaket kuning ni tunggu korang dekat beg kuning.",
+      "hook_archetype": "Conversational Organic Recommendation",
+      "hook_format": "scenario",
+      "delivery_style": "excited_bestie",
+      "hook_score": 100
     }
   ]
 }
