@@ -56,7 +56,7 @@ load_dotenv(ROOT_DIR / ".env")
 
 # Records and keyframes live only in this repo: generations/<prefix>.json and keyframes/.
 # Supabase is not used (user, 2027-01-01): the shared project belongs to Rent2Go and the
-# forex programs, and the old gemini_flow_generations table / gemini-flow-keyframes bucket are not read.
+# forex programs. The old gemini_flow_generations table and gemini-flow-keyframes bucket were deleted.
 from generation_store import GENERATIONS_DIR, keyframe_url, load_record
 
 
