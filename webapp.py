@@ -6,7 +6,7 @@ Fast, mobile-first web app that generates:
 - 3 Flow AI Video Prompts (Veo 3.1 / Omni Flash 8s with Malaysian Malay lip-sync)
 - TikTok Caption + SEO Hashtags (in 1-click copy box)
 - Suno AI Instrumental BGM Prompt
-- Supabase cloud database synchronization
+- Saved campaigns read from this repo (generations/ records, keyframes/ images); no Supabase
 
 Supports local execution and self-hosted server environments.
 """
@@ -54,28 +54,49 @@ if not IS_SERVERLESS:
 # Load environment variables
 load_dotenv(ROOT_DIR / ".env")
 
-SUPABASE_URL = os.getenv("SUPABASE_URL", "https://blqsgijvdvzwnqeltoje.supabase.co")
-SUPABASE_STORAGE_URL = f"{SUPABASE_URL}/storage/v1/object/public/gemini-flow-keyframes"
+# Records and keyframes live only in this repo: generations/<prefix>.json and keyframes/.
+# Supabase is not used (user, 2027-01-01): the shared project belongs to Rent2Go and the
+# forex programs, and the old gemini_flow_generations table / gemini-flow-keyframes bucket are not read.
+from generation_store import GENERATIONS_DIR, keyframe_url, load_record
 
-_bucket_files_cache = {"timestamp": 0, "files": []}
 
-def get_supabase_bucket_files() -> List[str]:
-    """Retrieve and cache the list of image files in the gemini-flow-keyframes bucket."""
-    now = time.time()
-    if now - _bucket_files_cache["timestamp"] < 90 and _bucket_files_cache["files"]:
-        return _bucket_files_cache["files"]
+def _keyframe_name(ref: Any) -> str:
+    """The bare filename of a saved keyframe reference (a path or an old URL)."""
+    return os.path.basename(urllib.parse.urlparse(str(ref or "")).path)
+
+
+def load_local_session(record_id: str) -> Optional[Dict[str, Any]]:
+    """Rebuild a session from a saved campaign in generations/<prefix>.json, or None."""
+    if not record_id:
+        return None
     try:
-        from supabase_client import get_supabase_client
-        client = get_supabase_client()
-        if client:
-            items = client.storage.from_("gemini-flow-keyframes").list(options={"limit": 500})
-            file_names = [it.get("name") for it in items if it.get("name")]
-            _bucket_files_cache["files"] = file_names
-            _bucket_files_cache["timestamp"] = now
-            return file_names
-    except Exception as e:
-        print(f"Notice: bucket files list: {e}")
-    return _bucket_files_cache["files"]
+        rec = load_record(record_id)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(rec, dict) or not rec.get("product_name"):
+        return None
+    scenes = rec.get("scenes") if isinstance(rec.get("scenes"), dict) else {}
+    # Keep only filenames: images are served from keyframes/ (or its GitHub raw link).
+    kf_names = [_keyframe_name(k) for k in (rec.get("keyframes") or rec.get("keyframe_urls") or [])]
+    return {
+        "record": rec,
+        "product_info": {"title": rec.get("product_name", ""), "page_text": rec.get("caption", "")},
+        "output_dir": "",
+        "created_at": time.time(),
+        "prompts": {
+            "product_summary": rec.get("product_name", ""),
+            "flow_ai_prompts": scenes,
+            "tiktok_caption": rec.get("caption") or "",
+            "suno_bgm": {"style": rec.get("bgm_prompt") or "", "lyrics": ""},
+            "keyframe_prompts": {
+                "frame_1_front": scenes.get("scene_1_intro", ""),
+                "frame_2_side": scenes.get("scene_2_detail", ""),
+                "frame_3_shoulder": scenes.get("scene_3_outro", "")
+            }
+        },
+        "slug": clean_slug(rec.get("product_name", "")),
+        "keyframe_urls": [n for n in kf_names if n]
+    }
 
 # Initialize Flask app with explicit template and static paths
 app = Flask(
@@ -204,7 +225,7 @@ SYNONYMS = {
 
 
 def find_matching_keyframes(query_text: str) -> Dict[str, Optional[str]]:
-    """Check if keyframe images exist in local keyframes/ or Supabase Storage for this product using intelligent matching."""
+    """Check if keyframe images exist in local keyframes/ for this product using intelligent matching."""
     frames = {"front": None, "side": None, "shoulder": None}
     if not query_text:
         return frames
@@ -221,17 +242,12 @@ def find_matching_keyframes(query_text: str) -> Dict[str, Optional[str]]:
             expanded_q.add(syn_target)
             expanded_q.update(syn_target.split('_'))
 
-    # Gather candidate filenames from local directory and Supabase storage bucket
+    # Gather candidate filenames from the local keyframes/ directory
     candidates = set()
     if os.path.isdir(KEYFRAME_DIR):
         for f in os.listdir(KEYFRAME_DIR):
             if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
                 candidates.add(f)
-
-    # Always check Supabase Storage bucket as well (works for remote clients and local instances)
-    for bf in get_supabase_bucket_files():
-        if bf.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
-            candidates.add(bf)
 
     if not candidates:
         return frames
@@ -385,7 +401,7 @@ def api_image(session_id, filename):
 
 @app.route("/api/keyframe/<session_id>/<frame_type>")
 def api_keyframe(session_id, frame_type):
-    """Serve or redirect to a 9:16 keyframe image (local file, Supabase CDN, or dynamic AI photorealistic generation)."""
+    """Serve or redirect to a 9:16 keyframe image (local file, its GitHub raw link, or dynamic AI photorealistic generation)."""
     session_id = re.sub(r"[^a-zA-Z0-9_-]", "", session_id)
     frame_type = re.sub(r"[^a-zA-Z0-9_-]", "", frame_type).lower()
     as_download = request.args.get("download") == "1"
@@ -404,34 +420,19 @@ def api_keyframe(session_id, frame_type):
     with session_lock:
         sess = session_store.get(session_id, {})
 
-    # If not in memory, restore from Supabase
+    # If not in memory, restore from the saved campaign in generations/
     if not sess:
-        try:
-            from supabase_client import fetch_generation_by_id
-            rec = fetch_generation_by_id(session_id)
-            if rec:
-                sess = {
-                    "product_info": {"title": rec.get("product_name", ""), "page_text": rec.get("caption", "")},
-                    "prompts": {
-                        "product_summary": rec.get("product_name", ""),
-                        "flow_ai_prompts": rec.get("scenes") or {},
-                        "tiktok_caption": rec.get("caption") or "",
-                        "suno_bgm": {"style": rec.get("bgm_prompt") or "", "lyrics": ""}
-                    },
-                    "slug": clean_slug(rec.get("product_name", "")),
-                    "keyframe_urls": rec.get("keyframe_urls") or []
-                }
-                with session_lock:
-                    session_store[session_id] = sess
-        except Exception:
-            pass
+        sess = load_local_session(session_id) or {}
+        if sess:
+            with session_lock:
+                session_store[session_id] = sess
 
     title = (sess.get("product_info") or {}).get("title", "")
     slug = sess.get("slug", "")
     saved_kf = sess.get("keyframe_urls") or []
 
-    # 3. Check explicit keyframe URLs in session/database
-    if saved_kf:
+    # 3. Check keyframes saved with the session/record (served from keyframes/, else GitHub raw)
+    if saved_kf and not target_file:
         for kf_item in saved_kf:
             if not kf_item:
                 continue
@@ -443,12 +444,13 @@ def api_keyframe(session_id, frame_type):
                 (frame_type == "shoulder" and any(k in lower_item for k in ("frame3", "shoulder", "back")))
             )
             if is_match:
-                if str(kf_item).startswith(("http://", "https://")):
-                    return redirect(str(kf_item), code=302)
-                cand = os.path.join(KEYFRAME_DIR, os.path.basename(kf_item))
+                kf_name = _keyframe_name(kf_item)
+                cand = os.path.join(KEYFRAME_DIR, kf_name)
                 if os.path.isfile(cand):
                     target_file = cand
                     break
+                if kf_name:
+                    return redirect(keyframe_url(kf_name), code=302)
 
     # 4. Check local KEYFRAME_DIR
     if not target_file and os.path.isdir(KEYFRAME_DIR) and (title or slug):
@@ -467,15 +469,7 @@ def api_keyframe(session_id, frame_type):
             download_name=download_name
         )
 
-    # 5. Check Supabase Storage bucket for matching file
-    if title or slug:
-        matched = find_matching_keyframes(title or slug)
-        if matched.get(frame_type):
-            matched_fname = matched[frame_type]
-            supabase_cdn_url = f"{SUPABASE_STORAGE_URL}/{matched_fname}"
-            return redirect(supabase_cdn_url, code=302)
-
-    # 6. Dynamic photorealistic AI image generation (Pollinations Flux 9:16)
+    # 5. Dynamic photorealistic AI image generation (Pollinations Flux 9:16)
     clean_title = (title or "Korean Style Modest Muslimah Blouse").replace('"', '').replace("'", "")[:80]
     pose_prompts = {
         "front": "front facing portrait, natural gentle smile, relaxed shoulders, comfortable eye contact",
@@ -497,7 +491,7 @@ def api_keyframe(session_id, frame_type):
 def api_generate_images():
     """
     Retrieve 3 consistent 9:16 keyframe pictures or guides for the session.
-    Supports both live sessions and reloaded Supabase campaign IDs.
+    Supports both live sessions and saved campaigns reloaded from generations/.
     """
     data = request.get_json() or {}
     session_id = re.sub(r"[^a-zA-Z0-9_-]", "", data.get("session_id") or "")
@@ -523,34 +517,12 @@ def api_generate_images():
             with session_lock:
                 session_store[session_id] = session
 
-    # Check Supabase cloud database if still not found in memory
+    # Then the saved campaign in generations/ (a reloaded history entry)
     if not session:
-        try:
-            from supabase_client import fetch_generation_by_id
-            rec = fetch_generation_by_id(session_id)
-            if rec:
-                session = {
-                    "product_info": {"title": rec.get("product_name", ""), "page_text": rec.get("caption", "")},
-                    "output_dir": "",
-                    "created_at": time.time(),
-                    "prompts": {
-                        "product_summary": rec.get("product_name", ""),
-                        "flow_ai_prompts": rec.get("scenes") or {},
-                        "tiktok_caption": rec.get("caption") or "",
-                        "suno_bgm": {"style": rec.get("bgm_prompt") or "", "lyrics": ""},
-                        "keyframe_prompts": {
-                            "frame_1_front": (rec.get("scenes") or {}).get("scene_1_intro", ""),
-                            "frame_2_side": (rec.get("scenes") or {}).get("scene_2_detail", ""),
-                            "frame_3_shoulder": (rec.get("scenes") or {}).get("scene_3_outro", "")
-                        }
-                    },
-                    "slug": clean_slug(rec.get("product_name", "")),
-                    "keyframe_urls": rec.get("keyframe_urls") or []
-                }
-                with session_lock:
-                    session_store[session_id] = session
-        except Exception as e_rec:
-            print(f"Notice: Supabase keyframe session restore: {e_rec}")
+        session = load_local_session(session_id)
+        if session:
+            with session_lock:
+                session_store[session_id] = session
 
     if not session:
         return jsonify({"error": "Session not found"}), 404
@@ -569,7 +541,7 @@ def api_generate_images():
         elif not existing.get("shoulder") and any(k in lower_kf for k in ("frame3", "shoulder", "back")):
             existing["shoulder"] = kf_path
 
-    # All frames are rendered now (via Supabase storage CDN, local disk, or dynamic photorealistic AI)
+    # All frames are rendered now (via local disk, GitHub raw link, or dynamic photorealistic AI)
     quota_status = "🟢 Status Kuota Imej: Aktif (3/3 imej sedia dipaparkan)"
 
     frames_data = [
@@ -643,7 +615,7 @@ def api_verify_key():
 
 @app.route("/api/generate", methods=["POST"])
 def api_generate():
-    """Generate prompts using Gemini with Supabase database sync."""
+    """Generate prompts using Gemini and save them to the local generation history."""
     data = request.get_json() or {}
     session_id = data.get("session_id")
     custom_api_key = (data.get("api_key") or request.headers.get("X-Gemini-Api-Key") or "").strip()
@@ -713,14 +685,14 @@ def api_generate():
             else str(prompts.get("suno_bgm", ""))
         )
 
-        # Determine keyframe URLs for Supabase cloud storage
+        # Keyframe links: committed files in keyframes/ (GitHub raw)
         kf_urls = []
         matched_kf = find_matching_keyframes(product_name)
         if matched_kf.get("front") and matched_kf.get("side") and matched_kf.get("shoulder"):
             kf_urls = [
-                f"{SUPABASE_STORAGE_URL}/{matched_kf['front']}",
-                f"{SUPABASE_STORAGE_URL}/{matched_kf['side']}",
-                f"{SUPABASE_STORAGE_URL}/{matched_kf['shoulder']}"
+                keyframe_url(matched_kf["front"]),
+                keyframe_url(matched_kf["side"]),
+                keyframe_url(matched_kf["shoulder"])
             ]
         elif session.get("keyframe_urls"):
             kf_urls = session.get("keyframe_urls")
@@ -749,26 +721,32 @@ def api_generate():
 
 @app.route("/api/history", methods=["GET"])
 def api_history():
-    """Return recent generations from Supabase cloud database with local fallback."""
-    try:
-        from supabase_client import fetch_recent_generations
-        cloud_rows = fetch_recent_generations(limit=10)
-        if cloud_rows:
-            return jsonify({
-                "source": "supabase",
-                "entries": [
-                    {
-                        "id": str(row.get("id", "")),
-                        "product": row.get("product_name", ""),
-                        "opening_line": row.get("opening_line", ""),
-                        "closing_line": row.get("closing_line", ""),
-                        "created_at": row.get("created_at", "")
-                    }
-                    for row in cloud_rows
-                ]
-            })
-    except Exception as e_sup:
-        print(f"Supabase history notice: {e_sup}")
+    """Return the 10 most recent saved campaigns in generations/, else the local history file."""
+    saved = []
+    for path in GENERATIONS_DIR.glob("*.json"):
+        if "export" in path.name:
+            continue
+        try:
+            rec = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if isinstance(rec, dict) and rec.get("product_name"):
+            saved.append((path.stem, rec))
+    saved.sort(key=lambda item: item[1].get("updated_at") or item[1].get("created_at") or "", reverse=True)
+    if saved:
+        return jsonify({
+            "source": "local",
+            "entries": [
+                {
+                    "id": prefix,
+                    "product": rec.get("product_name", ""),
+                    "opening_line": rec.get("opening_line", ""),
+                    "closing_line": rec.get("closing_line", ""),
+                    "created_at": rec.get("created_at", "")
+                }
+                for prefix, rec in saved[:10]
+            ]
+        })
 
     try:
         from generate_prompts import load_generation_history
@@ -780,49 +758,32 @@ def api_history():
 
 @app.route("/api/history/<record_id>", methods=["GET"])
 def api_history_item(record_id):
-    """Retrieve full generation details for a specific record from Supabase."""
+    """Retrieve full generation details for a saved campaign (generations/<prefix>.json)."""
     record_id = re.sub(r"[^a-zA-Z0-9_-]", "", record_id)
     try:
-        from supabase_client import fetch_generation_by_id
-        record = fetch_generation_by_id(record_id)
-        if not record:
+        session = load_local_session(record_id)
+        if not session:
             return jsonify({"error": "Record not found"}), 404
+        record = session["record"]
 
-        resolved_kfs = record.get("keyframe_urls") or []
-        if not resolved_kfs:
+        kf_names = session.get("keyframe_urls") or []
+        if len(kf_names) < 3:
             matched_kf = find_matching_keyframes(record.get("product_name", ""))
             if matched_kf.get("front") and matched_kf.get("side") and matched_kf.get("shoulder"):
-                resolved_kfs = [
-                    f"{SUPABASE_STORAGE_URL}/{matched_kf['front']}",
-                    f"{SUPABASE_STORAGE_URL}/{matched_kf['side']}",
-                    f"{SUPABASE_STORAGE_URL}/{matched_kf['shoulder']}"
-                ]
+                kf_names = [matched_kf["front"], matched_kf["side"], matched_kf["shoulder"]]
+                session["keyframe_urls"] = kf_names
+        # Served by this app from keyframes/ (falls back to the GitHub raw link)
+        frame_types = ("front", "side", "shoulder")
+        resolved_kfs = [f"api/keyframe/{record_id}/{ft}" for ft in frame_types] if len(kf_names) >= 3 else []
 
         # Pre-seed session_store so keyframe and download endpoints work immediately
         with session_lock:
-            session_store[record_id] = {
-                "product_info": {"title": record.get("product_name", ""), "page_text": record.get("caption", "")},
-                "output_dir": "",
-                "created_at": time.time(),
-                "prompts": {
-                    "product_summary": record.get("product_name", ""),
-                    "flow_ai_prompts": record.get("scenes") or {},
-                    "tiktok_caption": record.get("caption") or "",
-                    "suno_bgm": {"style": record.get("bgm_prompt") or "", "lyrics": ""},
-                    "keyframe_prompts": {
-                        "frame_1_front": (record.get("scenes") or {}).get("scene_1_intro", ""),
-                        "frame_2_side": (record.get("scenes") or {}).get("scene_2_detail", ""),
-                        "frame_3_shoulder": (record.get("scenes") or {}).get("scene_3_outro", "")
-                    }
-                },
-                "slug": clean_slug(record.get("product_name", "")),
-                "keyframe_urls": resolved_kfs
-            }
+            session_store[record_id] = session
 
         return jsonify({
             "status": "success",
             "record": {
-                "id": str(record.get("id", "")),
+                "id": record_id,
                 "product_name": record.get("product_name", ""),
                 "scenes": record.get("scenes") or {},
                 "caption": record.get("caption") or "",
@@ -848,16 +809,6 @@ def api_health():
     })
 
 
-@app.route("/api/supabase-status", methods=["GET"])
-def api_supabase_status():
-    """Health check for Supabase cloud database and storage."""
-    try:
-        from supabase_client import get_database_health
-        return jsonify(get_database_health())
-    except Exception as e:
-        return jsonify({"status": "error", "error": str(e)}), 500
-
-
 @app.route("/api/download/<session_id>")
 def api_download(session_id):
     """Bundle scraped materials, keyframes, and generated prompts into a ZIP."""
@@ -870,32 +821,10 @@ def api_download(session_id):
             session = session_store[session_id]
 
     if not session:
-        try:
-            from supabase_client import fetch_generation_by_id
-            rec = fetch_generation_by_id(session_id)
-            if rec:
-                session = {
-                    "product_info": {"title": rec.get("product_name", ""), "page_text": rec.get("caption", "")},
-                    "output_dir": "",
-                    "created_at": time.time(),
-                    "prompts": {
-                        "product_summary": rec.get("product_name", ""),
-                        "flow_ai_prompts": rec.get("scenes") or {},
-                        "tiktok_caption": rec.get("caption") or "",
-                        "suno_bgm": {"style": rec.get("bgm_prompt") or "", "lyrics": ""},
-                        "keyframe_prompts": {
-                            "frame_1_front": (rec.get("scenes") or {}).get("scene_1_intro", ""),
-                            "frame_2_side": (rec.get("scenes") or {}).get("scene_2_detail", ""),
-                            "frame_3_shoulder": (rec.get("scenes") or {}).get("scene_3_outro", "")
-                        }
-                    },
-                    "slug": clean_slug(rec.get("product_name", "")),
-                    "keyframe_urls": rec.get("keyframe_urls") or []
-                }
-                with session_lock:
-                    session_store[session_id] = session
-        except Exception:
-            pass
+        session = load_local_session(session_id)
+        if session:
+            with session_lock:
+                session_store[session_id] = session
 
     if not session and not os.path.isdir(output_dir):
         return jsonify({"error": "Session files not found or expired."}), 404
@@ -927,41 +856,26 @@ def api_download(session_id):
                 if os.path.isfile(fpath) and fname.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
                     zf.write(fpath, f"images/{fname}")
 
-        # Package keyframes from local disk or Supabase Storage CDN
+        # Package keyframes from the local keyframes/ folder
         target_slug = (session.get("slug") if session else "") or clean_slug(product_info.get("title", ""))
         kfs = find_matching_keyframes(product_info.get("title") or target_slug)
-        saved_urls = (session.get("keyframe_urls") if session else []) or []
+        saved_names = [_keyframe_name(k) for k in ((session.get("keyframe_urls") if session else []) or [])]
 
-        # Write matching keyframes
-        for cat, kf_ref in kfs.items():
-            if not kf_ref:
+        # Write matching keyframes, then any others saved with the record
+        for kf_ref in [k for k in kfs.values() if k] + [n for n in saved_names if n]:
+            if f"keyframes/{kf_ref}" in zf.namelist():
                 continue
-            # Try local file first
-            if os.path.isdir(KEYFRAME_DIR):
-                cand = os.path.join(KEYFRAME_DIR, kf_ref)
-                if os.path.isfile(cand):
-                    zf.write(cand, f"keyframes/{kf_ref}")
-                    continue
-            # Next try downloading from Supabase Storage CDN
+            cand = os.path.join(KEYFRAME_DIR, kf_ref)
+            if os.path.isfile(cand):
+                zf.write(cand, f"keyframes/{kf_ref}")
+                continue
+            # Not on this disk: fetch the committed copy from GitHub
             try:
-                cdn_url = f"{SUPABASE_STORAGE_URL}/{kf_ref}"
-                req_img = urllib.request.Request(cdn_url, headers={"User-Agent": "Mozilla/5.0"})
+                req_img = urllib.request.Request(keyframe_url(kf_ref), headers={"User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(req_img, timeout=12) as resp_img:
                     zf.writestr(f"keyframes/{kf_ref}", resp_img.read())
-            except Exception as e_cdn:
-                print(f"Notice: zip cdn image fetch: {e_cdn}")
-
-        # Also write explicit saved URLs
-        for kf_u in saved_urls:
-            if kf_u and str(kf_u).startswith(("http://", "https://")):
-                fname = os.path.basename(str(kf_u))
-                if f"keyframes/{fname}" not in zf.namelist():
-                    try:
-                        req_img = urllib.request.Request(kf_u, headers={"User-Agent": "Mozilla/5.0"})
-                        with urllib.request.urlopen(req_img, timeout=12) as resp_img:
-                            zf.writestr(f"keyframes/{fname}", resp_img.read())
-                    except Exception:
-                        pass
+            except Exception as e_kf:
+                print(f"Notice: zip keyframe fetch {kf_ref}: {e_kf}")
 
         zf.writestr("product_info.json", json.dumps(product_info, indent=2, ensure_ascii=False, default=str))
 

@@ -39,9 +39,7 @@ Build a background poller module (`poll_flow_renders.py` or integrated into `aut
      output/<timestamp>/videos/scene_2_side_to_shoulder.mp4
      output/<timestamp>/videos/scene_3_shoulder_to_front.mp4
      ```
-3. **Supabase Video CDN Upload:**
-   - Automatically push the rendered videos to Supabase Storage bucket `gemini-flow-videos`.
-   - Store public video CDN URLs in `gemini_flow_generations.video_urls`.
+3. ~~**Supabase Video CDN Upload**~~ (dropped 2027-01-01: Gemini Flow does not use Supabase; finished videos stay on disk, with small finals in `media/`).
 
 ### Value & Impact
 Eliminates the only remaining manual pause point in video generation. The pipeline delivers final ready-to-watch `.mp4` files directly to disk and cloud.

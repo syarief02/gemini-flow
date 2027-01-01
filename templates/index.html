@@ -28,10 +28,6 @@
         <span class="app-logo-text">Gemini Flow</span>
       </div>
       <div style="display: flex; gap: 8px; align-items: center;">
-        <button class="supabase-pill" id="supabase-status-pill" onclick="showSupabaseDetails()" title="Supabase Cloud Database" type="button" style="cursor:pointer; border:1px solid rgba(255,255,255,0.08); background:rgba(22,22,36,0.6);">
-          <span class="supabase-pill-dot" id="supabase-dot"></span>
-          <span id="supabase-label">Database</span>
-        </button>
         <button class="key-pill" id="key-pill-btn" onclick="openKeyModal()" title="Gemini API Key Settings">
           <span class="key-pill-dot" id="key-pill-dot"></span>
           <span class="key-pill-label" id="key-pill-label">Gemini Key</span>
@@ -885,7 +881,7 @@ function resetApp() {
 }
 
 // ═══════════════════════════════════════════════════════════
-// History, Campaign Reloading & Supabase Health
+// History & Campaign Reloading (saved campaigns in generations/)
 // ═══════════════════════════════════════════════════════════
 async function loadHistory() {
   try {
@@ -916,7 +912,7 @@ async function loadHistory() {
 
 async function loadHistoryCampaign(recordId) {
   if (!recordId) return;
-  showToast('Memuat promosi daripada Supabase...');
+  showToast('Memuat promosi...');
   try {
     const res = await fetch(apiUrl(`api/history/${recordId}`));
     const data = await res.json();
@@ -995,37 +991,6 @@ async function shareEntirePackage() {
     showToast('📋 Semua teks kempen disalin! Boleh tampal ke WhatsApp / Nota.');
   } catch {
     showToast('Gagal menyalin. Sila gunakan butang salin setiap tab.');
-  }
-}
-
-async function checkSupabaseStatus() {
-  try {
-    const res = await fetch(apiUrl('api/supabase-status'));
-    const data = await res.json();
-    const dot = document.getElementById('supabase-dot');
-    const label = document.getElementById('supabase-label');
-    if (data.status === 'connected') {
-      dot.style.background = '#10b981';
-      dot.style.boxShadow = '0 0 6px #10b981';
-      label.textContent = 'Supabase Cloud';
-    } else {
-      dot.style.background = '#f59e0b';
-      label.textContent = 'DB Offline';
-    }
-  } catch { /* silent */ }
-}
-
-async function showSupabaseDetails() {
-  try {
-    const res = await fetch(apiUrl('api/supabase-status'));
-    const data = await res.json();
-    if (data.status === 'connected') {
-      showToast(`⚡ Supabase: Bersambung (HTTP ${data.http_status}) | Cloud DB Aktif`);
-    } else {
-      showToast('⚠️ Supabase tidak bersambung atau kunci belum dikonfigurasi');
-    }
-  } catch {
-    showToast('⚠️ Status Supabase Cloud tidak dapat diakses');
   }
 }
 
@@ -1174,7 +1139,6 @@ async function testCustomKey() {
 document.addEventListener('DOMContentLoaded', () => {
   loadHistory();
   checkServerAuthStatus();
-  checkSupabaseStatus();
 });
 </script>
 

@@ -679,11 +679,11 @@ python track_performance.py --pending    # assembled/posted products still missi
 | `generation_store.py` | Reads and writes `generations/<prefix>.json` (`save_record` merges, `update_record` sets single fields) and finds each product's keyframe trio in `keyframes/` |
 | `generations/` | One full record per product (prompts, spoken lines, caption, hashtags, BGM prompt, keyframes, Flow project, metadata). Written in Step 9, read by `automate_flow.py`, `reply_gmail.py` and `create_suno.py`. Commit it. |
 | `keyframes/` | Every product's 3 keyframes and garment reference photo (`<prefix>_product.jpg`). Committed to the public GitHub repo. |
-| `supabase_client.py` | Supabase client used only by the unused web app (`webapp.py`). The pipeline never writes to Supabase (auto-sync removed 2026-11-21); don't call it from pipeline scripts. |
+| `webapp.py` | Optional local web app. Reads saved campaigns from `generations/` and images from `keyframes/` (GitHub raw link as fallback). No Supabase: `supabase_client.py` was removed 2027-01-01 (user: "not use supabase anymore"); the old `gemini_flow_generations` table and `gemini-flow-keyframes` bucket are not read. Never add Supabase back. |
 | `publish_to_wordpress.py` | WordPress.com publishing integration for promo articles and affiliate links |
 | `tiktok_policy_notes.md` | **TikTok policy tracker**: compiled rules, violations, AIGC requirements, and change log |
 | `scrape_product.py` | Scrapes TikTok Shop product page → images + metadata |
-| `.env` | Contains `GEMINI_API_KEY`, old Supabase keys and WordPress credentials (gitignored, never commit) |
+| `.env` | Contains `GEMINI_API_KEY` and WordPress credentials (gitignored, never commit). No Supabase keys or database URL (removed 2027-01-01). |
 | `.gitignore` | Excludes `.env`, images, output dir, and temp files from git |
 
 ---

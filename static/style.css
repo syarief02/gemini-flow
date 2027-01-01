@@ -1132,28 +1132,6 @@ body::before {
   box-shadow: var(--shadow-sm);
 }
 
-/* ── Supabase Pill ───────────────────────────────────────── */
-.supabase-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: var(--radius-full);
-  font-size: 11px;
-  font-weight: 500;
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #10b981;
-}
-
-.supabase-pill-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 6px #10b981;
-}
-
 /* ── 9:16 Keyframe Pictures Grid ─────────────────────────── */
 .keyframe-grid {
   display: grid;
